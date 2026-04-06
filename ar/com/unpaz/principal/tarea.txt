@@ -1,0 +1,77 @@
+Consigna: Sistema de Gestión de Gimnasio (Gym-App)
+Un gimnasio necesita un sistema para gestionar a sus miembros y calcular el costo de su membresía mensual. Todos los miembros tienen: Nombre, DNI y un Costo Base de membresía.
+
+Parte 1: Estructura de Clases (Herencia y Abstracción)
+Clase Abstracta Miembro:
+
+Atributos: nombre (String), dni (String), costoBase (double).
+
+Constructor para inicializar los atributos.
+
+Getters necesarios.
+
+Método abstracto: public abstract double calcularCuota();
+
+Método concreto: public void mostrarDatos() (que imprima nombre y DNI).
+
+Clase SocioEstandar (Hereda de Miembro):
+
+La cuota es simplemente el costoBase.
+
+Clase SocioVIP (Hereda de Miembro):
+
+Atributo propio: descuento (porcentaje).
+
+La cuota se calcula: costoBase - (costoBase * descuento / 100).
+
+Clase SocioCorporativo (Hereda de Miembro):
+
+Atributo propio: nombreEmpresa (String).
+
+La cuota tiene un valor fijo con descuento del 25% sobre el base porque la empresa paga el resto.
+
+Parte 2: El "Contrato" (Interface)
+Para agregarle picante, vamos a usar una Interfaz. Algunos socios realizan actividades especiales que tienen un seguro médico obligatorio.
+
+Interfaz Asegurable:
+
+Método: double calcularSeguro();
+
+Modificación:
+
+Haz que SocioVIP y SocioCorporativo implementen Asegurable.
+
+En SocioVIP, el seguro cuesta $500.
+
+En SocioCorporativo, el seguro cuesta $300.
+
+Parte 3: Ejecución (Polimorfismo)
+En tu clase Main:
+
+Crea una lista de tipo List<Miembro>.
+
+Agrega al menos uno de cada tipo (Estándar, VIP, Corporativo).
+
+Recorre la lista con un for y muestra:
+
+El nombre del socio.
+
+El tipo de socio (puedes usar getClass().getSimpleName()).
+
+El monto total a pagar (Cuota + Seguro si corresponde).
+
+Pista para el total: Para saber si un miembro tiene seguro en el bucle, puedes usar instanceof:
+
+Java
+double total = m.calcularCuota();
+if (m instanceof Asegurable) {
+    total += ((Asegurable) m).calcularSeguro();
+}
+¿Por qué este ejercicio te sirve?
+Abstracción: Miembro no existe solo, siempre es un tipo de socio.
+
+Polimorfismo: Tratas a todos como Miembro pero cada uno sabe cuánto pagar.
+
+Desacoplamiento (Interfaz): No todos los socios son asegurables, solo los que "firman" el contrato de la interfaz.
+
+¡Intenta armarlo en una carpeta nueva de tu repo ejerciciosPractica! Si te trabas con el instanceof o la interfaz, me avisás.
